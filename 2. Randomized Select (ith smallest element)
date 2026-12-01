@@ -1,0 +1,45 @@
+import random
+
+def partition(arr, low, high):
+    pivot_index = random.randint(low, high)
+    arr[pivot_index], arr[high] = arr[high], arr[pivot_index]
+
+    pivot = arr[high]
+    i = low
+
+    for j in range(low, high):
+        if arr[j] <= pivot:
+            arr[i], arr[j] = arr[j], arr[i]
+            i += 1
+
+    arr[i], arr[high] = arr[high], arr[i]
+    return i
+
+def randomized_select(arr, low, high, k):
+    if low == high:
+        return arr[low]
+
+    q = partition(arr, low, high)
+    rank = q - low + 1
+
+    if k == rank:
+        return arr[q]
+    elif k < rank:
+        return randomized_select(arr, low, q - 1, k)
+    else:
+        return randomized_select(arr, q + 1, high, k - rank)
+
+arr = list(map(int, input("Enter elements: ").split()))
+k = int(input("Enter i: "))
+
+if 1 <= k <= len(arr):
+    print("The", k, "th smallest element is:",
+          randomized_select(arr, 0, len(arr) - 1, k))
+else:
+    print("Invalid value of i")
+
+
+OUTPUT
+Enter elements: 7 10 4 3 20 15
+Enter i: 3
+The 3 th smallest element is: 7
