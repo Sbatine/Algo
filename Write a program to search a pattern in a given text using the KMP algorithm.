@@ -61,3 +61,7 @@ kmp_search(text, pattern)
 
 
 output: 
+Enter text: ABABDABACDABABCABAB
+Enter pattern: ABABCABAB
+
+Pattern found at index: 10
